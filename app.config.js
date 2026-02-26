@@ -1,0 +1,1 @@
+window.CONFIG = Object.freeze({ "VITE_API_URL": "https://if0_41234574.infinityfreeapp.com/apifolder", "VITE_BASE_LANGUAGE": "en", "VITE_BASE_PROJECTNAME": "21club", "VITE_PNGSTART": "21club", "VITE_HOME": "electronic", "VITE_MAINCOLOR": "yellow1Style", "BASE_URL": "/", "MODE": "production", "DEV": false, "PROD": true });

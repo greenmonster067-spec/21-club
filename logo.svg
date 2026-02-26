@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFE566;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#FFD700" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rectangle -->
+  <rect width="200" height="200" rx="40" ry="40" fill="url(#bgGrad)"/>
+
+  <!-- Gold border ring -->
+  <rect x="6" y="6" width="188" height="188" rx="34" ry="34" fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.7"/>
+
+  <!-- Top decorative spade symbols -->
+  <text x="28" y="42" font-family="Arial" font-size="22" fill="url(#goldGrad)" opacity="0.5" filter="url(#glow)">♠</text>
+  <text x="152" y="42" font-family="Arial" font-size="22" fill="url(#goldGrad)" opacity="0.5" filter="url(#glow)">♦</text>
+
+  <!-- Main "21" text -->
+  <text x="100" y="120"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="90"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="url(#goldGrad2)"
+        filter="url(#shadow)"
+        letter-spacing="-4">21</text>
+
+  <!-- Thin separator line -->
+  <rect x="40" y="132" width="120" height="2" rx="1" fill="url(#goldGrad)" opacity="0.8"/>
+
+  <!-- "CLUB" text -->
+  <text x="100" y="162"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="26"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="url(#goldGrad2)"
+        letter-spacing="10">CLUB</text>
+
+  <!-- Bottom decorative symbols -->
+  <text x="28" y="185" font-family="Arial" font-size="18" fill="url(#goldGrad)" opacity="0.5">♦</text>
+  <text x="158" y="185" font-family="Arial" font-size="18" fill="url(#goldGrad)" opacity="0.5">♠</text>
+
+  <!-- Corner stars -->
+  <circle cx="100" cy="24" r="3" fill="url(#goldGrad)" opacity="0.6"/>
+  <circle cx="88" cy="24" r="2" fill="url(#goldGrad)" opacity="0.4"/>
+  <circle cx="112" cy="24" r="2" fill="url(#goldGrad)" opacity="0.4"/>
+</svg>

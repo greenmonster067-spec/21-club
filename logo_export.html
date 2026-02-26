@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>21Club Logo Exporter</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0d0d1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            gap: 20px;
+        }
+
+        canvas {
+            border-radius: 40px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+        }
+
+        button {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a1a2e;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 165, 0, 0.5);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        p {
+            color: #FFD700;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <p>21Club Logo - Right-click canvas to save as image, OR click button below</p>
+    <canvas id="c" width="400" height="400"></canvas>
+    <button onclick="download()">⬇️ Download logo.png (400x400)</button>
+    <script>
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        const W = 400, H = 400;
+
+        // Background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#1a1a2e');
+        bg.addColorStop(1, '#16213e');
+        ctx.fillStyle = bg;
+        roundRect(ctx, 0, 0, W, H, 80);
+        ctx.fill();
+
+        // Border
+        const border = ctx.createLinearGradient(0, 0, W, H);
+        border.addColorStop(0, '#FFD700');
+        border.addColorStop(0.5, '#FFA500');
+        border.addColorStop(1, '#FF8C00');
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 6;
+        roundRect(ctx, 10, 10, W - 20, H - 20, 70);
+        ctx.stroke();
+
+        // Glow effect for "21"
+        ctx.shadowColor = 'rgba(255,215,0,0.6)';
+        ctx.shadowBlur = 30;
+
+        // "21" text
+        const gold = ctx.createLinearGradient(0, 80, 0, 260);
+        gold.addColorStop(0, '#FFE566');
+        gold.addColorStop(0.5, '#FFD700');
+        gold.addColorStop(1, '#FFA500');
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 200px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('21', W / 2, 255);
+
+        // Reset shadow
+        ctx.shadowBlur = 0;
+
+        // Separator line
+        const linGrad = ctx.createLinearGradient(60, 0, W - 60, 0);
+        linGrad.addColorStop(0, 'rgba(255,215,0,0)');
+        linGrad.addColorStop(0.5, '#FFD700');
+        linGrad.addColorStop(1, 'rgba(255,215,0,0)');
+        ctx.fillStyle = linGrad;
+        ctx.fillRect(60, 270, W - 120, 3);
+
+        // "CLUB" text
+        ctx.shadowColor = 'rgba(255,165,0,0.3)';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = gold;
+        ctx.font = 'bold 56px Georgia, serif';
+        ctx.letterSpacing = '12px';
+        ctx.fillText('C L U B', W / 2, 340);
+        ctx.shadowBlur = 0;
+
+        // Decorative spades
+        ctx.fillStyle = 'rgba(255,215,0,0.35)';
+        ctx.font = '44px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillText('♠', 35, 80);
+        ctx.textAlign = 'right';
+        ctx.fillText('♦', W - 35, 80);
+        ctx.textAlign = 'left';
+        ctx.fillText('♦', 35, H - 30);
+        ctx.textAlign = 'right';
+        ctx.fillText('♠', W - 35, H - 30);
+
+        function roundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function download() {
+            const link = document.createElement('a');
+            link.download = 'logo.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+
+</html>
